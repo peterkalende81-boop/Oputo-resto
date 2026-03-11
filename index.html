@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante Bar Oputu – Kuito, Bié, Angola</title>
+  <meta name="description" content="Restaurante Bar Oputu em Kuito, Bié. Comida angolana autêntica, carnes grelhadas, peixes frescos e bebidas. Um espaço familiar e acolhedor no coração de Angola." />
+  <meta name="keywords" content="restaurante kuito, bar bié, comida angolana, carnes grelhadas, restaurante familiar angola" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red:    #C62828;
+      --red-dk: #8e1a1a;
+      --yellow: #F9A825;
+      --green:  #2E7D32;
+      --beige:  #F5E6C8;
+      --white:  #FFFFFF;
+      --dark:   #1a0f00;
+      --text:   #3a2a10;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--beige);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* ===== PATTERN OVERLAY ===== */
+    .pattern-bg {
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(198,40,40,0.06) 0%, transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(249,168,37,0.07) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, transparent, transparent 18px, rgba(198,40,40,0.03) 18px, rgba(198,40,40,0.03) 20px);
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(26,15,0,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--yellow);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .nav-logo .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      border: 2px solid var(--yellow);
+    }
+
+    .nav-logo span {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+
+    .nav-logo small {
+      display: block;
+      color: var(--yellow);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--yellow);
+      background: rgba(249,168,37,0.08);
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--yellow);
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      background: rgba(26,15,0,0.98);
+      border-top: 1px solid rgba(249,168,37,0.2);
+    }
+
+    .mobile-menu.open { display: block; }
+
+    .mobile-menu a {
+      display: block;
+      padding: 1rem 1.5rem;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:hover { color: var(--yellow); }
+
+    /* ===== PAGE SECTIONS ===== */
+    section { display: none; }
+    section.active { display: block; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(26,15,0,0.82) 0%, rgba(198,40,40,0.55) 50%, rgba(26,15,0,0.88) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect fill='%23C62828' width='400' height='400'/%3E%3Ccircle cx='200' cy='200' r='180' fill='%238e1a1a'/%3E%3Cellipse cx='200' cy='200' rx='120' ry='90' fill='%23C62828'/%3E%3C/svg%3E") center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+      position: relative;
+    }
+
+    /* Decorative African pattern border bottom */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 8px;
+      background: repeating-linear-gradient(90deg, var(--red) 0px, var(--red) 20px, var(--yellow) 20px, var(--yellow) 40px, var(--green) 40px, var(--green) 60px, var(--red) 60px);
+    }
+
+    .hero-content { max-width: 750px; animation: fadeUp 1s ease both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--dark);
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      color: var(--white);
+      line-height: 1.0;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 span { color: var(--yellow); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: rgba(255,255,255,0.75);
+      margin: 1rem 0 2.5rem;
+      line-height: 1.6;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 2px solid var(--red);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--red-dk); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--yellow);
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 2px solid var(--yellow);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover { background: rgba(249,168,37,0.1); transform: translateY(-2px); }
+
+    /* ===== INTRO STRIP ===== */
+    .intro-strip {
+      background: var(--red);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .intro-strip p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--white);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .intro-strip strong { color: var(--yellow); }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title .eyebrow {
+      display: inline-block;
+      color: var(--red);
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--dark);
+      line-height: 1.15;
+    }
+
+    .section-title p {
+      margin-top: 0.8rem;
+      color: #6b5030;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, var(--red) 0px, var(--red) 15px, var(--yellow) 15px, var(--yellow) 30px, var(--green) 30px, var(--green) 45px);
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== DISH CARDS ===== */
+    .content-section {
+      padding: 5rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .dish-card {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .dish-card:hover { transform: translateY(-6px); box-shadow: 0 12px 35px rgba(0,0,0,0.15); }
+
+    .dish-img {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+
+    .dish-card-body { padding: 1.2rem 1.4rem 1.5rem; }
+
+    .dish-card-body h3 {
+      font-size: 1.15rem;
+      color: var(--dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .dish-card-body p {
+      color: #7a5c30;
+      font-size: 0.87rem;
+      line-height: 1.6;
+    }
+
+    .dish-tag {
+      display: inline-block;
+      background: var(--beige);
+      color: var(--red);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      margin-top: 0.7rem;
+      border: 1px solid rgba(198,40,40,0.2);
+    }
+
+    /* ===== ATMOSPHERE ===== */
+    .atmosphere {
+      background: var(--dark);
+      padding: 5rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .atmosphere::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 25px,
+        rgba(249,168,37,0.03) 25px,
+        rgba(249,168,37,0.03) 26px
+      );
+    }
+
+    .atmosphere .section-title .eyebrow { color: var(--yellow); }
+    .atmosphere .section-title h2 { color: var(--white); }
+    .atmosphere .section-title p { color: rgba(255,255,255,0.6); }
+
+    .atm-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .atm-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(249,168,37,0.2);
+      border-radius: 14px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .atm-card:hover {
+      background: rgba(249,168,37,0.08);
+      border-color: var(--yellow);
+    }
+
+    .atm-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .atm-card h3 {
+      color: var(--yellow);
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .atm-card p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.87rem;
+      line-height: 1.6;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials { background: var(--beige); padding: 5rem 1.5rem; }
+
+    .test-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .test-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      position: relative;
+    }
+
+    .test-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--yellow);
+      opacity: 0.35;
+      position: absolute;
+      top: 0.5rem;
+      left: 1rem;
+      line-height: 1;
+    }
+
+    .test-card p {
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      padding-top: 1.5rem;
+    }
+
+    .test-author {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .test-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      background: var(--beige);
+    }
+
+    .test-author strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--dark);
+    }
+
+    .test-author span {
+      font-size: 0.78rem;
+      color: #9a7a45;
+    }
+
+    .stars { color: var(--yellow); font-size: 0.85rem; margin-bottom: 0.5rem; }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: var(--red);
+      padding: 5rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(90deg, var(--yellow) 0px, var(--yellow) 20px, var(--green) 20px, var(--green) 40px, var(--dark) 40px, var(--dark) 60px, var(--yellow) 60px);
+    }
+
+    .cta-section h2 { color: var(--white); font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+    .cta-section p { color: rgba(255,255,255,0.8); font-size: 1.1rem; margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    /* ===== MENU PAGE ===== */
+    .menu-hero {
+      background: var(--dark);
+      padding: 8rem 1.5rem 3rem;
+      text-align: center;
+    }
+
+    .menu-hero h1 { color: var(--white); font-size: clamp(2rem, 5vw, 3.5rem); }
+    .menu-hero p { color: rgba(255,255,255,0.6); margin-top: 0.7rem; }
+
+    .menu-tabs {
+      background: var(--white);
+      border-bottom: 2px solid var(--beige);
+      padding: 0 1.5rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      position: sticky;
+      top: 70px;
+      z-index: 100;
+    }
+
+    .menu-tabs button {
+      display: inline-block;
+      padding: 1rem 1.2rem;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #9a7a45;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .menu-tabs button.active,
+    .menu-tabs button:hover {
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+
+    .menu-content-area {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .menu-category { display: none; }
+    .menu-category.active { display: block; }
+
+    .menu-category-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .menu-category-title h2 { font-size: 1.8rem; color: var(--dark); }
+    .menu-category-icon { font-size: 2rem; }
+
+    .menu-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    .menu-item {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border-left: 4px solid transparent;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .menu-item:hover {
+      border-left-color: var(--yellow);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .menu-item-info h3 { font-size: 1rem; color: var(--dark); margin-bottom: 0.3rem; }
+    .menu-item-info p { font-size: 0.85rem; color: #7a5c30; line-height: 1.5; }
+
+    .menu-item-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--red);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      padding: 3rem 1.5rem 5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      cursor: pointer;
+      position: relative;
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      transition: transform 0.25s;
+    }
+
+    .gallery-item:hover { transform: scale(1.03); }
+
+    .gallery-item:nth-child(3n+1) { background: linear-gradient(135deg, #8e1a1a, #C62828); }
+    .gallery-item:nth-child(3n+2) { background: linear-gradient(135deg, #1a4a1d, #2E7D32); }
+    .gallery-item:nth-child(3n)   { background: linear-gradient(135deg, #7a5c00, #F9A825); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-overlay span {
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* ===== EVENTS PAGE ===== */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .event-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+      transition: transform 0.25s;
+    }
+
+    .event-card:hover { transform: translateY(-5px); }
+
+    .event-banner {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .event-card:nth-child(1) .event-banner { background: linear-gradient(135deg, var(--red), #e53935); }
+    .event-card:nth-child(2) .event-banner { background: linear-gradient(135deg, var(--green), #43a047); }
+    .event-card:nth-child(3) .event-banner { background: linear-gradient(135deg, #e65100, var(--yellow)); }
+
+    .event-body { padding: 1.8rem; }
+    .event-body h3 { font-size: 1.3rem; color: var(--dark); margin-bottom: 0.6rem; }
+    .event-body p { color: #7a5c30; font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.2rem; }
+
+    .event-features { list-style: none; margin-bottom: 1.5rem; }
+    .event-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text);
+      font-size: 0.87rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .event-features li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* ===== SOBRE PAGE ===== */
+    .sobre-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .sobre-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 5rem;
+    }
+
+    @media (max-width: 700px) {
+      .sobre-intro { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .sobre-intro-visual {
+      background: linear-gradient(135deg, var(--red), #e53935);
+      border-radius: 16px;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sobre-intro-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.05) 10px, rgba(255,255,255,0.05) 12px);
+    }
+
+    .sobre-text h2 { font-size: 2rem; color: var(--dark); margin-bottom: 1rem; }
+    .sobre-text p { color: #6b5030; line-height: 1.8; margin-bottom: 1rem; }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 5rem;
+    }
+
+    .value-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      border-top: 4px solid var(--red);
+    }
+
+    .value-card:nth-child(2) { border-top-color: var(--yellow); }
+    .value-card:nth-child(3) { border-top-color: var(--green); }
+    .value-card:nth-child(4) { border-top-color: var(--dark); }
+
+    .value-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .value-card h3 { font-size: 1.1rem; color: var(--dark); margin-bottom: 0.5rem; }
+    .value-card p { font-size: 0.87rem; color: #7a5c30; line-height: 1.6; }
+
+    /* ===== CONTACTOS PAGE ===== */
+    .contacts-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 700px) {
+      .contacts-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    .contacts-info h2 { font-size: 1.8rem; color: var(--dark); margin-bottom: 1.5rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+
+    .contact-item:last-child { border-bottom: none; }
+
+    .contact-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--beige);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-text strong {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-item-text p {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .contact-item-text a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .contact-item-text a:hover { color: var(--red); }
+
+    .whatsapp-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: #25D366;
+      color: var(--white);
+      padding: 1rem 1.8rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 2rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .whatsapp-btn:hover { background: #1da851; transform: translateY(-2px); }
+
+    .map-placeholder {
+      background: linear-gradient(135deg, var(--dark), #2a1a00);
+      border-radius: 16px;
+      aspect-ratio: 4/3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.02) 0px,
+        rgba(255,255,255,0.02) 1px,
+        transparent 1px,
+        transparent 40px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.02) 0px,
+        rgba(255,255,255,0.02) 1px,
+        transparent 1px,
+        transparent 40px
+      );
+    }
+
+    .map-pin {
+      font-size: 3.5rem;
+      filter: drop-shadow(0 0 20px rgba(249,168,37,0.6));
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .map-placeholder h3 { color: var(--yellow); font-size: 1.2rem; }
+    .map-placeholder p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.6; }
+
+    .map-cta {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--dark);
+      padding: 0.7rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+      transition: background 0.2s;
+    }
+
+    .map-cta:hover { background: #e69600; }
+
+    /* ===== PAGE HEADER (non-home pages) ===== */
+    .page-header {
+      background: var(--dark);
+      padding: 8rem 1.5rem 3.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(90deg, var(--red) 0px, var(--red) 20px, var(--yellow) 20px, var(--yellow) 40px, var(--green) 40px, var(--green) 60px, var(--red) 60px);
+    }
+
+    .page-header h1 { color: var(--white); font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 0.5rem; }
+    .page-header p { color: rgba(255,255,255,0.55); font-size: 0.95rem; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.55);
+      padding: 3.5rem 1.5rem 1.5rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 700px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .footer-brand p {
+      line-height: 1.7;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .footer-col h4 {
+      color: var(--yellow);
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.5rem; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--yellow); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.82rem;
+    }
+
+    .footer-bottom .angola-colors {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .angola-colors span {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+    }
+
+    @media (min-width: 769px) {
+      .mobile-menu { display: none !important; }
+    }
+
+    /* ===== SCROLL ANIMATION ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== FLOATING WHATSAPP ===== */
+    .float-wa {
+      position: fixed;
+      bottom: 2rem;
+      right: 1.5rem;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      text-decoration: none;
+      z-index: 999;
+      animation: pulse-wa 2.5s infinite;
+      transition: transform 0.2s;
+    }
+
+    .float-wa:hover { transform: scale(1.1); }
+
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+      50% { box-shadow: 0 4px 32px rgba(37,211,102,0.8), 0 0 0 8px rgba(37,211,102,0.12); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="showPage('home')">
+      <div class="logo-icon">🍖</div>
+      <div>
+        <span>Oputu</span>
+        <small>Restaurante · Bar</small>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('home')">Início</a></li>
+      <li><a href="#" onclick="showPage('menu')">Menu</a></li>
+      <li><a href="#" onclick="showPage('galeria')">Galeria</a></li>
+      <li><a href="#" onclick="showPage('eventos')">Eventos</a></li>
+      <li><a href="#" onclick="showPage('sobre')">Sobre</a></li>
+      <li><a href="#" onclick="showPage('contactos')">Contactos</a></li>
+    </ul>
+
+    <div class="burger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showPage('home'); toggleMobile()">🏠 Início</a>
+    <a href="#" onclick="showPage('menu'); toggleMobile()">🍽️ Menu</a>
+    <a href="#" onclick="showPage('galeria'); toggleMobile()">📸 Galeria</a>
+    <a href="#" onclick="showPage('eventos'); toggleMobile()">🎉 Eventos</a>
+    <a href="#" onclick="showPage('sobre'); toggleMobile()">ℹ️ Sobre</a>
+    <a href="#" onclick="showPage('contactos'); toggleMobile()">📍 Contactos</a>
+  </div>
+</nav>
+
+<!-- ========== HOME PAGE ========== -->
+<section id="home" class="active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">📍 Kuito, Bié, Angola</div>
+      <h1>Restaurante Bar<br><span>Oputu</span></h1>
+      <p class="hero-sub">Sabores autênticos de Angola no coração de Kuito.<br>Família, comida de qualidade e um ambiente acolhedor.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#" onclick="showPage('menu')">Ver o Menu</a>
+        <a class="btn-outline" href="#" onclick="showPage('contactos')">Fazer Reserva</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO STRIP -->
+  <div class="intro-strip">
+    <p>No <strong>Oputu</strong>, cada refeição é uma celebração da culinária angolana. Carnes grelhadas na brasa, peixes frescos, pratos tradicionais e bebidas geladas — tudo servido com o calor e a hospitalidade que só Angola sabe dar.</p>
+  </div>
+
+  <!-- FEATURED DISHES -->
+  <div class="content-section">
+    <div class="section-title reveal">
+      <span class="eyebrow">Os Nossos Pratos</span>
+      <h2>Sabores que Ficam na Memória</h2>
+      <div class="divider"></div>
+      <p>Preparados com ingredientes frescos e temperos tradicionais angolanos, os nossos pratos contam a história do sabor de Kuito.</p>
+    </div>
+
+    <div class="dishes-grid">
+      <div class="dish-card reveal">
+        <div class="dish-img" style="background: linear-gradient(135deg, #8e1a1a, #C62828);">🥩</div>
+        <div class="dish-card-body">
+          <h3>Frango Grelhado na Brasa</h3>
+          <p>Frango inteiro marinado com limão, alho e piri-piri, grelhado lentamente na brasa. Acompanha pirão e funge.</p>
+          <span class="dish-tag">Carnes Grelhadas</span>
+        </div>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-img" style="background: linear-gradient(135deg, #1a4a1d, #2E7D32);">🐟</div>
+        <div class="dish-card-body">
+          <h3>Peixe Grelhado com Calulu</h3>
+          <p>Peixe fresco grelhado na brasa servido com o tradicional calulu de quiabo e folhas de batata-doce.</p>
+          <span class="dish-tag">Peixes</span>
+        </div>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-img" style="background: linear-gradient(135deg, #7a5c00, #F9A825);">🫕</div>
+        <div class="dish-card-body">
+          <h3>Muamba de Galinha</h3>
+          <p>O prato angolano mais amado — galinha cozida em molho de gindungo, azeite de palma e quiabo. Acompanha funge.</p>
+          <span class="dish-tag">Prato Tradicional</span>
+        </div>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-img" style="background: linear-gradient(135deg, #3a1a00, #7a3500);">🍺</div>
+        <div class="dish-card-body">
+          <h3>Cerveja Gelada</h3>
+          <p>Cuca, Nocal, Eka e outras marcas angolanas sempre bem geladas para acompanhar a sua refeição.</p>
+          <span class="dish-tag">Bebidas</span>
+        </div>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-img" style="background: linear-gradient(135deg, #1a0a3a, #4a1a8a);">🍹</div>
+        <div class="dish-card-body">
+          <h3>Cocktails do Oputu</h3>
+          <p>Cocktails criados pelos nossos bartenders com frutas tropicais angolanas. Refrescantes e únicos.</p>
+          <span class="dish-tag">Cocktails</span>
+        </div>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-img" style="background: linear-gradient(135deg, #5a0000, #a01010);">🍖</div>
+        <div class="dish-card-body">
+          <h3>Espetada Mista</h3>
+          <p>Espetadas de carne de vaca, frango e porco grelhadas na brasa com ervas aromáticas e piri-piri.</p>
+          <span class="dish-tag">Carnes Grelhadas</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:3rem;">
+      <a class="btn-primary" href="#" onclick="showPage('menu')">Ver Menu Completo</a>
+    </div>
+  </div>
+
+  <!-- ATMOSPHERE -->
+  <div class="atmosphere">
+    <div style="max-width:1100px; margin:0 auto; position:relative; z-index:1;">
+      <div class="section-title">
+        <span class="eyebrow">O Nosso Ambiente</span>
+        <h2>Um Espaço da Família <br>para a Família</h2>
+        <div class="divider"></div>
+        <p>O Oputu foi criado para ser o seu espaço de convívio em Kuito. Um lugar onde a família se reúne, os amigos celebram e os sabores de Angola ganham vida.</p>
+      </div>
+    </div>
+    <div class="atm-grid">
+      <div class="atm-card">
+        <div class="atm-icon">👨‍👩‍👧‍👦</div>
+        <h3>Ambiente Familiar</h3>
+        <p>Espaço acolhedor, seguro e divertido para toda a família. Crianças bem-vindas com menu especial.</p>
+      </div>
+      <div class="atm-card">
+        <div class="atm-icon">🔥</div>
+        <h3>Grelhados na Brasa</h3>
+        <p>As nossas carnes e peixes são grelhados na brasa de carvão, preservando todos os sabores naturais.</p>
+      </div>
+      <div class="atm-card">
+        <div class="atm-icon">🎵</div>
+        <h3>Música Angolana</h3>
+        <p>Som ambiente com kuduro, semba e kizomba para animar as suas noites no Oputu.</p>
+      </div>
+      <div class="atm-card">
+        <div class="atm-icon">📺</div>
+        <h3>Ecrã de Futebol</h3>
+        <p>Não perca os jogos da Champions League, da CAN e do Campeonato Nacional no nosso ecrã grande.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="testimonials">
+    <div class="section-title reveal" style="max-width:1100px; margin:0 auto 3rem;">
+      <span class="eyebrow">O Que Dizem os Clientes</span>
+      <h2>Experiências Reais</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>A muamba de galinha do Oputu é incrível! Melhor que a da minha avó, e ela cozinhava muito bem. O ambiente é fantástico, voltamos sempre com a família toda.</p>
+        <div class="test-author">
+          <div class="test-avatar">👩🏾</div>
+          <div>
+            <strong>Fernanda M.</strong>
+            <span>Kuito, Bié</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>Viemos ao Oputu para o aniversário do meu filho e foi uma noite inesquecível. O serviço foi excelente, a comida deliciosa e o espaço estava muito bem decorado.</p>
+        <div class="test-author">
+          <div class="test-avatar">👨🏿</div>
+          <div>
+            <strong>Carlos A.</strong>
+            <span>Kuito, Bié</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>O frango grelhado aqui é o melhor de Kuito. Tempero perfeito, suculento, com aquele sabor de brasa que só o Oputu sabe fazer. Recomendo a toda a gente!</p>
+        <div class="test-author">
+          <div class="test-avatar">👩🏽</div>
+          <div>
+            <strong>Beatriz S.</strong>
+            <span>Kuito, Bié</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>Reserve a Sua Mesa Hoje</h2>
+    <p>Venha celebrar os momentos especiais com a família no Oputu. Contacte-nos para reservas e eventos.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a class="btn-outline" href="https://wa.me/244932825708" target="_blank">💬 WhatsApp</a>
+      <a class="btn-primary" href="#" onclick="showPage('contactos')" style="background:var(--yellow); color:var(--dark); border-color:var(--yellow);">📍 Como Chegar</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ========== MENU PAGE ========== -->
+<section id="menu">
+
+  <div class="page-header">
+    <h1>O Nosso Menu</h1>
+    <p>Sabores autênticos da cozinha angolana de Kuito</p>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="active" onclick="showMenuCat('carnes', this)">🥩 Carnes Grelhadas</button>
+    <button onclick="showMenuCat('peixes', this)">🐟 Peixes</button>
+    <button onclick="showMenuCat('tradicionais', this)">🫕 Pratos Tradicionais</button>
+    <button onclick="showMenuCat('bebidas', this)">🥤 Bebidas</button>
+    <button onclick="showMenuCat('cervejas', this)">🍺 Cervejas</button>
+    <button onclick="showMenuCat('cocktails', this)">🍹 Cocktails</button>
+  </div>
+
+  <div class="menu-content-area">
+
+    <!-- CARNES -->
+    <div class="menu-category active" id="cat-carnes">
+      <div class="menu-category-title">
+        <span class="menu-category-icon">🥩</span>
+        <h2>Carnes Grelhadas</h2>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item"><div class="menu-item-info"><h3>Frango Grelhado Inteiro</h3><p>Frango inteiro marinado em alho, limão e piri-piri. Acompanha pirão e salada.</p></div><div class="menu-item-price">2.500 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Meio Frango Grelhado</h3><p>Metade do frango grelhado na brasa. Acompanha funge ou arroz.</p></div><div class="menu-item-price">1.400 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Espetada de Frango</h3><p>Espetada de frango marinado com ervas e piri-piri. Acompanha batata frita.</p></div><div class="menu-item-price">1.200 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Costeletas de Porco Grelhadas</h3><p>Costeletas suculentas grelhadas com especiarias. Acompanha salada e pão.</p></div><div class="menu-item-price">1.800 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Espetada Mista (Carne + Frango + Porco)</h3><p>Espetada mista das melhores carnes grelhadas na brasa. Acompanha arroz e salada.</p></div><div class="menu-item-price">2.200 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Bife de Vaca Grelhado</h3><p>Bife de vaca suculento grelhado na perfeição. Acompanha batata frita e salada.</p></div><div class="menu-item-price">2.800 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Churrasco Misto (Para 2 Pessoas)</h3><p>Grande seleção de carnes grelhadas para partilhar. Acompanha acompanhamentos variados.</p></div><div class="menu-item-price">4.500 Kz</div></div>
+      </div>
+    </div>
+
+    <!-- PEIXES -->
+    <div class="menu-category" id="cat-peixes">
+      <div class="menu-category-title">
+        <span class="menu-category-icon">🐟</span>
+        <h2>Peixes</h2>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item"><div class="menu-item-info"><h3>Peixe Grelhado do Dia</h3><p>Peixe fresco grelhado na brasa. Pergunta ao nosso staff qual o peixe do dia.</p></div><div class="menu-item-price">2.200 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Peixe com Calulu</h3><p>Peixe cozinhado em calulu tradicional com quiabo e folhas de batata-doce.</p></div><div class="menu-item-price">2.000 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Sardinha Grelhada (6 unidades)</h3><p>Sardinhas frescas grelhadas com limão e sal. Acompanha pão e salada.</p></div><div class="menu-item-price">1.200 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Camarão Grelhado</h3><p>Camarão grelhado com manteiga de alho e ervas frescas. Acompanha arroz.</p></div><div class="menu-item-price">3.500 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Peixe Frito</h3><p>Peixe frito crocante, temperado com limão e piri-piri. Acompanha funge.</p></div><div class="menu-item-price">1.800 Kz</div></div>
+      </div>
+    </div>
+
+    <!-- TRADICIONAIS -->
+    <div class="menu-category" id="cat-tradicionais">
+      <div class="menu-category-title">
+        <span class="menu-category-icon">🫕</span>
+        <h2>Pratos Tradicionais</h2>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item"><div class="menu-item-info"><h3>Muamba de Galinha</h3><p>O prato mais angolano de todos. Galinha em molho de gindungo e azeite de palma com quiabo. Acompanha funge.</p></div><div class="menu-item-price">2.000 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Funge com Calulu de Peixe</h3><p>Funge de mandioca acompanhado com calulu de peixe e folhas verdes.</p></div><div class="menu-item-price">1.500 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Pirão com Frango</h3><p>Pirão de farinha de pau com frango guisado em molho tradicional.</p></div><div class="menu-item-price">1.600 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Feijão com Arroz e Carne</h3><p>Feijão guisado servido com arroz branco e carne de vaca.</p></div><div class="menu-item-price">1.400 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Kissaca de Porco</h3><p>Prato tradicional de porco com feijão-frade e especiarias angolanas.</p></div><div class="menu-item-price">1.800 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Bumbo com Feijão Nhemba</h3><p>Bumbo de milho tradicional servido com feijão nhemba guisado.</p></div><div class="menu-item-price">1.300 Kz</div></div>
+      </div>
+    </div>
+
+    <!-- BEBIDAS -->
+    <div class="menu-category" id="cat-bebidas">
+      <div class="menu-category-title">
+        <span class="menu-category-icon">🥤</span>
+        <h2>Bebidas</h2>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item"><div class="menu-item-info"><h3>Sumo de Maracujá Natural</h3><p>Sumo natural de maracujá fresco, preparado na hora.</p></div><div class="menu-item-price">400 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Sumo de Manga Natural</h3><p>Sumo natural de manga angolana, doce e refrescante.</p></div><div class="menu-item-price">400 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Sumo de Laranja Natural</h3><p>Sumo de laranja fresca espremida no momento.</p></div><div class="menu-item-price">350 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Refrigerante (Coca-Cola, Fanta, Sprite)</h3><p>Refrigerantes gelados da sua escolha.</p></div><div class="menu-item-price">250 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Água Mineral (0,5L)</h3><p>Água mineral natural ou com gás.</p></div><div class="menu-item-price">150 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Água Mineral (1,5L)</h3><p>Garrafa grande de água mineral.</p></div><div class="menu-item-price">300 Kz</div></div>
+      </div>
+    </div>
+
+    <!-- CERVEJAS -->
+    <div class="menu-category" id="cat-cervejas">
+      <div class="menu-category-title">
+        <span class="menu-category-icon">🍺</span>
+        <h2>Cervejas</h2>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item"><div class="menu-item-info"><h3>Cuca</h3><p>A cerveja angolana por excelência. Sempre bem gelada.</p></div><div class="menu-item-price">500 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Nocal</h3><p>Cerveja angolana lager, suave e refrescante.</p></div><div class="menu-item-price">500 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Eka</h3><p>Cerveja angolana com sabor distinto e corpo médio.</p></div><div class="menu-item-price">500 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Tigra</h3><p>Cerveja forte angolana para os apreciadores de sabores intensos.</p></div><div class="menu-item-price">550 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Cerveja Importada</h3><p>Seleção de cervejas importadas. Pergunta ao staff a disponibilidade.</p></div><div class="menu-item-price">700 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Caixa de Cerveja (12 unidades)</h3><p>Qualquer marca angolana. Ideal para grupos e eventos.</p></div><div class="menu-item-price">5.500 Kz</div></div>
+      </div>
+    </div>
+
+    <!-- COCKTAILS -->
+    <div class="menu-category" id="cat-cocktails">
+      <div class="menu-category-title">
+        <span class="menu-category-icon">🍹</span>
+        <h2>Cocktails</h2>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item"><div class="menu-item-info"><h3>Caipirinha de Maracujá</h3><p>Cachaça, maracujá fresco, açúcar e gelo. O nosso bestseller.</p></div><div class="menu-item-price">900 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Gin Tónico de Manga</h3><p>Gin, tónica, manga fresca e menta. Refrescante e elegante.</p></div><div class="menu-item-price">1.000 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Vodka de Ananás</h3><p>Vodka com ananás fresco, sumo de lima e açúcar.</p></div><div class="menu-item-price">950 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Rum com Coco</h3><p>Rum branco com leite de coco, abacaxi e canela.</p></div><div class="menu-item-price">900 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Cocktail Sem Álcool – Brisa Angolana</h3><p>Maracujá, manga, ananás, água de coco e hortelã. Para toda a família.</p></div><div class="menu-item-price">600 Kz</div></div>
+        <div class="menu-item"><div class="menu-item-info"><h3>Whisky com Gelo</h3><p>Whisky importado da sua escolha, servido com gelo.</p></div><div class="menu-item-price">1.200 Kz</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== GALERIA PAGE ========== -->
+<section id="galeria">
+  <div class="page-header">
+    <h1>Galeria</h1>
+    <p>Os melhores momentos do Restaurante Bar Oputu</p>
+  </div>
+
+  <div style="max-width:1200px; margin:2rem auto; padding:0 1.5rem;">
+    <div style="display:flex; gap:0.7rem; flex-wrap:wrap; margin-bottom:2rem;">
+      <button class="btn-primary" style="padding:0.5rem 1.2rem; font-size:0.8rem;" onclick="filterGallery('todos', this)">Todos</button>
+      <button class="btn-outline" style="padding:0.5rem 1.2rem; font-size:0.8rem;" onclick="filterGallery('comida', this)">Comida</button>
+      <button class="btn-outline" style="padding:0.5rem 1.2rem; font-size:0.8rem;" onclick="filterGallery('ambiente', this)">Ambiente</button>
+      <button class="btn-outline" style="padding:0.5rem 1.2rem; font-size:0.8rem;" onclick="filterGallery('bar', this)">Bar</button>
+      <button class="btn-outline" style="padding:0.5rem 1.2rem; font-size:0.8rem;" onclick="filterGallery('eventos', this)">Eventos</button>
+    </div>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item" data-cat="comida"><span>🥩</span><div class="gallery-overlay"><span>Frango Grelhado na Brasa</span></div></div>
+    <div class="gallery-item" data-cat="ambiente"><span>🌿</span><div class="gallery-overlay"><span>Espaço Interior</span></div></div>
+    <div class="gallery-item" data-cat="bar"><span>🍹</span><div class="gallery-overlay"><span>O Nosso Bar</span></div></div>
+    <div class="gallery-item" data-cat="comida"><span>🫕</span><div class="gallery-overlay"><span>Muamba Tradicional</span></div></div>
+    <div class="gallery-item" data-cat="eventos"><span>🎂</span><div class="gallery-overlay"><span>Festa de Aniversário</span></div></div>
+    <div class="gallery-item" data-cat="comida"><span>🐟</span><div class="gallery-overlay"><span>Peixe Grelhado</span></div></div>
+    <div class="gallery-item" data-cat="ambiente"><span>🌅</span><div class="gallery-overlay"><span>Espaço Exterior</span></div></div>
+    <div class="gallery-item" data-cat="bar"><span>🍺</span><div class="gallery-overlay"><span>Cervejas Geladas</span></div></div>
+    <div class="gallery-item" data-cat="eventos"><span>⚽</span><div class="gallery-overlay"><span>Noite de Futebol</span></div></div>
+    <div class="gallery-item" data-cat="comida"><span>🍖</span><div class="gallery-overlay"><span>Espetada Mista</span></div></div>
+    <div class="gallery-item" data-cat="ambiente"><span>🕯️</span><div class="gallery-overlay"><span>Ambiente Noturno</span></div></div>
+    <div class="gallery-item" data-cat="eventos"><span>🎉</span><div class="gallery-overlay"><span>Jantar em Grupo</span></div></div>
+  </div>
+</section>
+
+<!-- ========== EVENTOS PAGE ========== -->
+<section id="eventos">
+  <div class="page-header">
+    <h1>Eventos Especiais</h1>
+    <p>Celebre os seus momentos mais especiais connosco</p>
+  </div>
+
+  <div style="max-width:1100px; margin:0 auto; padding:3rem 1.5rem 2rem; text-align:center;">
+    <div class="section-title reveal">
+      <span class="eyebrow">Reserve o Seu Evento</span>
+      <h2>Momentos Inesquecíveis no Oputu</h2>
+      <div class="divider"></div>
+      <p>Seja um aniversário, um jantar empresarial ou uma noite de futebol com os amigos, temos o espaço e o ambiente ideal para o seu evento.</p>
+    </div>
+  </div>
+
+  <div class="events-grid">
+
+    <div class="event-card reveal">
+      <div class="event-banner">🎂</div>
+      <div class="event-body">
+        <h3>Festas de Aniversário</h3>
+        <p>Celebre o seu dia especial num ambiente acolhedor com a sua família e amigos. Organizamos tudo para que a sua festa seja inesquecível.</p>
+        <ul class="event-features">
+          <li>Decoração temática personalizada</li>
+          <li>Menu especial para grupos</li>
+          <li>Bolo de aniversário incluído</li>
+          <li>Música ao vivo (mediante pedido)</li>
+          <li>Área reservada para o grupo</li>
+          <li>Fotógrafo (mediante pedido)</li>
+        </ul>
+        <a class="btn-primary" href="https://wa.me/244932825708?text=Olá! Gostaria de reservar para uma festa de aniversário" target="_blank">Reservar Agora</a>
+      </div>
+    </div>
+
+    <div class="event-card reveal">
+      <div class="event-banner">🍽️</div>
+      <div class="event-body">
+        <h3>Jantares em Grupo</h3>
+        <p>Organize o jantar da sua empresa, associação ou grupo de amigos no Oputu. Capacidade para grandes grupos com menu especial.</p>
+        <ul class="event-features">
+          <li>Capacidade até 80 pessoas</li>
+          <li>Menu personalizado ao grupo</li>
+          <li>Serviço de mesa dedicado</li>
+          <li>Bebidas incluídas no pacote</li>
+          <li>Espaço climatizado e confortável</li>
+          <li>Estacionamento disponível</li>
+        </ul>
+        <a class="btn-primary" href="https://wa.me/244932825708?text=Olá! Gostaria de organizar um jantar em grupo" target="_blank">Pedir Proposta</a>
+      </div>
+    </div>
+
+    <div class="event-card reveal">
+      <div class="event-banner">⚽</div>
+      <div class="event-body">
+        <h3>Noites de Futebol</h3>
+        <p>Veja os grandes jogos da Champions League, CAN e Campeonato Nacional no nosso ecrã gigante. Petiscos e cervejas geladas garantidos!</p>
+        <ul class="event-features">
+          <li>Ecrã grande de alta definição</li>
+          <li>Cervejas e petiscos especiais</li>
+          <li>Ambiente animado e divertido</li>
+          <li>Transmissão de todos os jogos</li>
+          <li>Happy Hour durante o jogo</li>
+          <li>Promoções especiais para grupos</li>
+        </ul>
+        <a class="btn-primary" href="https://wa.me/244932825708?text=Olá! Quero saber os próximos jogos transmitidos" target="_blank">Saber Mais</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- EVENT CTA -->
+  <div style="background:var(--beige); padding:4rem 1.5rem; text-align:center;">
+    <div class="section-title">
+      <span class="eyebrow">Pronto para Celebrar?</span>
+      <h2>Entre em Contacto Connosco</h2>
+      <div class="divider"></div>
+      <p>Contacte-nos pelo WhatsApp ou telefone para discutir o seu evento e receber uma proposta personalizada.</p>
+    </div>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:2rem;">
+      <a class="whatsapp-btn" style="display:inline-flex;" href="https://wa.me/244932825708" target="_blank">
+        💬 Contactar pelo WhatsApp
+      </a>
+      <a class="btn-primary" href="tel:+244932825708">📞 +244 932 825 708</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ========== SOBRE PAGE ========== -->
+<section id="sobre">
+  <div class="page-header">
+    <h1>Sobre o Oputu</h1>
+    <p>A nossa história, missão e os valores que nos guiam</p>
+  </div>
+
+  <div class="sobre-layout">
+
+    <!-- INTRO -->
+    <div class="sobre-intro">
+      <div class="sobre-intro-visual">🍽️</div>
+      <div class="sobre-text">
+        <div class="eyebrow" style="color:var(--red); font-size:0.72rem; letter-spacing:3px; text-transform:uppercase; font-weight:700; margin-bottom:0.5rem;">A Nossa História</div>
+        <h2>Nascidos em Kuito, Criados para a Família</h2>
+        <p>O Restaurante Bar Oputu nasceu do sonho de criar um espaço onde as famílias de Kuito pudessem reunir-se para partilhar refeições de qualidade, numa atmosfera calorosa e tipicamente angolana.</p>
+        <p>Localizado na Rua Serpa Pinto, no coração de Kuito, Bié, o Oputu rapidamente se tornou num ponto de encontro da comunidade local — um lugar onde velhos amigos se reencontram, famílias celebram e novos amigos se fazem à volta da mesa.</p>
+        <p>O nome <strong>"Oputu"</strong> reflete a nossa identidade: um espaço de partilha, convívio e calor humano, inspirado nas tradições e na riqueza cultural da província do Bié.</p>
+      </div>
+    </div>
+
+    <!-- VALUES -->
+    <div class="section-title reveal" style="margin-bottom:2.5rem;">
+      <span class="eyebrow">Os Nossos Valores</span>
+      <h2>O Que Nos Move</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-icon">🏡</div>
+        <h3>Ambiente Familiar</h3>
+        <p>Criamos um espaço seguro, acolhedor e divertido onde toda a família se sente em casa.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">🫶</div>
+        <h3>Hospitalidade Angolana</h3>
+        <p>Servimos cada cliente com o calor e a generosidade que fazem parte da nossa cultura angolana.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">🌿</div>
+        <h3>Ingredientes Frescos</h3>
+        <p>Trabalhamos com fornecedores locais para garantir os ingredientes mais frescos e de melhor qualidade.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">🎭</div>
+        <h3>Cultura Local</h3>
+        <p>Celebramos as tradições e a riqueza cultural do Bié em cada prato, em cada evento e em cada detalhe do nosso espaço.</p>
+      </div>
+    </div>
+
+    <!-- MISSION -->
+    <div style="background:var(--dark); border-radius:20px; padding:3rem; text-align:center; margin:2rem 0 0;">
+      <div class="eyebrow" style="color:var(--yellow); font-size:0.72rem; letter-spacing:3px; text-transform:uppercase; font-weight:700; margin-bottom:1rem;">A Nossa Missão</div>
+      <p style="font-family:'Playfair Display',serif; font-size:clamp(1.2rem,3vw,1.7rem); color:var(--white); line-height:1.6; max-width:700px; margin:0 auto 1.5rem;">
+        "Ser o restaurante de referência em Kuito, onde as famílias angolanas encontram o sabor autêntico da sua terra e o acolhimento de uma segunda casa."
+      </p>
+      <div class="divider"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== CONTACTOS PAGE ========== -->
+<section id="contactos">
+  <div class="page-header">
+    <h1>Contactos</h1>
+    <p>Estamos à sua espera — venha visitar-nos!</p>
+  </div>
+
+  <div class="contacts-layout">
+
+    <div class="contacts-info">
+      <h2>Como nos Encontrar</h2>
+
+      <div class="contact-item">
+        <div class="contact-icon-wrap">📍</div>
+        <div class="contact-item-text">
+          <strong>Morada</strong>
+          <p>Rua Serpa Pinto<br>Kuito, Bié, Angola</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon-wrap">📞</div>
+        <div class="contact-item-text">
+          <strong>Telefone</strong>
+          <p><a href="tel:+244932825708">+244 932 825 708</a></p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon-wrap">⏰</div>
+        <div class="contact-item-text">
+          <strong>Horário de Funcionamento</strong>
+          <p>Segunda a Domingo<br>11:00 – 23:00</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon-wrap">🍽️</div>
+        <div class="contact-item-text">
+          <strong>Reservas</strong>
+          <p>Recomendamos reserva prévia<br>para grupos de 6 ou mais pessoas.</p>
+        </div>
+      </div>
+
+      <a class="whatsapp-btn" href="https://wa.me/244932825708?text=Olá! Gostaria de fazer uma reserva no Restaurante Bar Oputu." target="_blank">
+        💬 Falar no WhatsApp
+      </a>
+    </div>
+
+    <div>
+      <div class="map-placeholder">
+        <div class="map-pin">📍</div>
+        <h3>Restaurante Bar Oputu</h3>
+        <p>Rua Serpa Pinto, Kuito<br>Bié, Angola</p>
+        <a class="map-cta" href="https://maps.google.com/?q=Kuito+Bié+Angola" target="_blank">Abrir no Google Maps</a>
+      </div>
+
+      <div style="background:var(--white); border-radius:16px; padding:2rem; margin-top:1.5rem; box-shadow:0 2px 16px rgba(0,0,0,0.07);">
+        <h3 style="font-size:1.1rem; color:var(--dark); margin-bottom:1rem;">Enviar Mensagem</h3>
+        <div style="display:flex; flex-direction:column; gap:0.8rem;">
+          <input type="text" placeholder="O seu nome" style="padding:0.8rem 1rem; border:2px solid var(--beige); border-radius:8px; font-family:'Lato',sans-serif; font-size:0.9rem; outline:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--red)'" onblur="this.style.borderColor='var(--beige)'">
+          <input type="tel" placeholder="O seu telefone" style="padding:0.8rem 1rem; border:2px solid var(--beige); border-radius:8px; font-family:'Lato',sans-serif; font-size:0.9rem; outline:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--red)'" onblur="this.style.borderColor='var(--beige)'">
+          <textarea rows="4" placeholder="A sua mensagem ou pedido de reserva..." style="padding:0.8rem 1rem; border:2px solid var(--beige); border-radius:8px; font-family:'Lato',sans-serif; font-size:0.9rem; resize:vertical; outline:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--red)'" onblur="this.style.borderColor='var(--beige)'"></textarea>
+          <button class="btn-primary" onclick="sendWhatsApp()" style="width:100%; padding:1rem; font-size:0.95rem;">Enviar pelo WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex; align-items:center; gap:0.7rem; margin-bottom:0.5rem;">
+          <div style="width:40px;height:40px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:2px solid var(--yellow);">🍖</div>
+          <span style="font-family:'Playfair Display',serif;color:var(--white);font-size:1.2rem;">Restaurante Bar Oputu</span>
+        </div>
+        <p>Sabores autênticos de Angola no coração de Kuito. Um espaço familiar, caloroso e acolhedor na Rua Serpa Pinto, Bié.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Início</a></li>
+          <li><a onclick="showPage('menu')">Menu</a></li>
+          <li><a onclick="showPage('galeria')">Galeria</a></li>
+          <li><a onclick="showPage('eventos')">Eventos</a></li>
+          <li><a onclick="showPage('sobre')">Sobre</a></li>
+          <li><a onclick="showPage('contactos')">Contactos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+244932825708">📞 +244 932 825 708</a></li>
+          <li><a href="https://wa.me/244932825708" target="_blank">💬 WhatsApp</a></li>
+          <li><a>📍 Rua Serpa Pinto, Kuito</a></li>
+          <li><a>🕐 11:00 – 23:00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Restaurante Bar Oputu – Kuito, Bié, Angola</span>
+      <div class="angola-colors">
+        <span style="background:#CC0000;"></span>
+        <span style="background:#000000;"></span>
+        <span>🇦🇴</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="float-wa" href="https://wa.me/244932825708" target="_blank" title="Contactar pelo WhatsApp">💬</a>
+
+<script>
+  // PAGE NAVIGATION
+  function showPage(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    initReveal();
+  }
+
+  // MOBILE MENU
+  function toggleMobile() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // MENU TABS
+  function showMenuCat(cat, btn) {
+    document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.menu-tabs button').forEach(b => b.classList.remove('active'));
+    document.getElementById('cat-' + cat).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // GALLERY FILTER
+  function filterGallery(cat, btn) {
+    const items = document.querySelectorAll('.gallery-item');
+    items.forEach(item => {
+      if (cat === 'todos' || item.dataset.cat === cat) {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+    document.querySelectorAll('.gallery-grid').forEach(()=>{});
+    // update button styles
+    document.querySelectorAll('[onclick^="filterGallery"]').forEach(b => {
+      b.className = b === btn ? 'btn-primary' : 'btn-outline';
+      b.style.cssText = 'padding:0.5rem 1.2rem; font-size:0.8rem;';
+    });
+  }
+
+  // WHATSAPP SEND
+  function sendWhatsApp() {
+    const msg = encodeURIComponent('Olá! Gostaria de fazer uma reserva ou tirar uma dúvida no Restaurante Bar Oputu.');
+    window.open('https://wa.me/244932825708?text=' + msg, '_blank');
+  }
+
+  // SCROLL REVEAL
+  function initReveal() {
+    const els = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => obs.observe(el));
+  }
+
+  // INIT
+  initReveal();
+
+  // Stagger dish cards on home load
+  setTimeout(() => {
+    document.querySelectorAll('.dish-card').forEach((c, i) => {
+      c.style.animationDelay = (i * 0.08) + 's';
+    });
+  }, 200);
+</script>
+
+</body>
+</html>
